@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiyos — Figure out your taxes before they figure out you</title>
+  <style>
+    /* ─── V2: The Warm Advisor ──────────────────────────────────────────────
+       Palette: cream / dark charcoal / amber
+       Angle: Fear/FOMO. Conversational. "This tool gets me."
+       Structure: Nav → Hero (dark, bold number) → Pain (conversational)
+                  → Value (alternating) → Steps → Trust (testimonial-style)
+                  → FAQ (2-col) → Footer
+    ─────────────────────────────────────────────────────────────────────── */
+
+    :root {
+      --dark:    #141414;
+      --dark-2:  #1F1F1F;
+      --amber:   #D97706;
+      --amber-lt:#FFFBEB;
+      --amber-md:#FDE68A;
+      --cream:   #FBF7F0;
+      --sand:    #F5EFE6;
+      --text:    #1C1C1C;
+      --muted:   #6B6B6B;
+      --border:  #E5DDD5;
+      --white:   #FFFFFF;
+      --radius:  12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(251,247,240,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 6%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--dark); letter-spacing: -.03em; }
+    .logo span { color: var(--amber); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { font-size: .875rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--dark); color: #fff;
+      padding: 9px 20px; border-radius: 7px;
+      font-size: .875rem; font-weight: 600;
+    }
+    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--dark);
+      padding: 100px 6% 80px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(217,119,6,.15);
+      color: #FCD34D;
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow span {
+      display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .hero-big-number {
+      font-size: clamp(4rem, 10vw, 7rem);
+      font-weight: 900;
+      color: transparent;
+      background: linear-gradient(135deg, #FFFFFF 30%, #FCD34D 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      letter-spacing: -.05em;
+      line-height: .95;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 400;
+      color: #A1A1AA;
+      max-width: 600px;
+      margin: 0 auto 36px;
+      line-height: 1.5;
+    }
+    .hero h1 strong { color: #fff; font-weight: 600; }
+
+    .hero-cta-row {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 14px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--amber); color: #fff;
+      padding: 15px 32px; border-radius: 9px;
+      font-size: 1rem; font-weight: 700;
+      letter-spacing: -.01em;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(217,119,6,.4); }
+    .hero-trust {
+      font-size: .82rem; color: #52525B;
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .hero-trust span {
+      display: flex; align-items: center; gap: 5px;
+    }
+
+    /* ── PAIN ── */
+    .pain { background: var(--cream); padding: 80px 6%; }
+    .pain-header { max-width: 640px; margin-bottom: 48px; }
+    .tag {
+      display: inline-block;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .pain h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-weight: 800; letter-spacing: -.03em;
+      color: var(--dark); margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .pain h2 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--amber); }
+    .pain .sub { font-size: 1rem; color: var(--muted); line-height: 1.7; }
+
+    .pain-list { display: flex; flex-direction: column; gap: 0; }
+    .pain-row {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pain-row:last-child { border-bottom: none; }
+    .pain-num {
+      font-size: 2rem; font-weight: 900;
+      color: var(--amber); opacity: .3;
+      line-height: 1;
+    }
+    .pain-row h4 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .pain-row p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+    .pain-cta-bar {
+      margin-top: 40px;
+      background: var(--dark);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap;
+    }
+    .pain-cta-bar p { color: #D4D4D4; font-size: 1rem; max-width: 480px; }
+    .pain-cta-bar p strong { color: #fff; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--amber); color: var(--amber);
+      padding: 11px 24px; border-radius: 7px;
+      font-size: .9rem; font-weight: 700;
+      white-space: nowrap;
+      transition: background .15s, color .15s;
+    }
+    .btn-outline:hover { background: var(--amber); color: #fff; }
+
+    /* ── VALUE (alternating) ── */
+    .value { background: var(--white); padding: 80px 6%; }
+    .value h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-weight: 800; letter-spacing: -.03em;
+      color: var(--dark); margin-bottom: 8px;
+    }
+    .value .sub { font-size: 1rem; color: var(--muted); margin-bottom: 56px; }
+
+    .value-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+    .value-row:last-child { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      .value-row { grid-template-columns: 1fr; gap: 24px; }
+      .value-row.flip .value-text { order: 1; }
+      .value-row.flip .value-visual { order: 2; }
+    }
+    .value-row.flip .value-text { order: 2; }
+    .value-row.flip .value-visual { order: 1; }
+
+    .value-text .v-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 10px;
+    }
+    .value-text h3 {
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 12px; letter-spacing: -.02em;
+    }
+    .value-text p { font-size: .95rem; color: var(--muted); line-height: 1.7; }
+
+    .value-visual {
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 32px;
+      min-height: 160px;
+      display: flex; flex-direction: column;
+      gap: 10px;
+    }
+    .v-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: .875rem;
+      color: var(--text);
+      width: fit-content;
+    }
+    .v-chip .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-green  { background: #22C55E; }
+    .dot-amber  { background: #F59E0B; }
+    .dot-red    { background: #EF4444; }
+    .dot-blue   { background: #3B82F6; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { background: var(--amber-lt); padding: 80px 6%; }
+    .steps h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-weight: 800; letter-spacing: -.03em;
+      color: var(--dark); margin-bottom: 8px;
+    }
+    .steps .sub { color: var(--muted); margin-bottom: 48px; }
+    .steps-list { display: flex; flex-direction: column; gap: 0; max-width: 620px; }
+    .step-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--amber-md);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--amber); color: #fff;
+      font-size: 1.1rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-item h4 { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; }
+    .step-item p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TRUST ── */
+    .trust { background: var(--dark); padding: 80px 6%; }
+    .trust .tag { color: #FCD34D; }
+    .trust h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-weight: 800; letter-spacing: -.03em;
+      color: #fff; margin-bottom: 40px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; margin-bottom: 32px;
+    }
+    .trust-card {
+      background: var(--dark-2);
+      border: 1px solid #2A2A2A;
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .trust-card .t-num {
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--amber); letter-spacing: -.04em;
+      margin-bottom: 8px;
+    }
+    .trust-card p { font-size: .875rem; color: #A1A1AA; line-height: 1.5; }
+    .trust-note {
+      border: 1px solid #2A2A2A;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: .875rem; color: #71717A;
+    }
+    .trust-note strong { color: #D4D4D4; }
+
+    /* ── FAQ ── */
+    .faq { background: var(--cream); padding: 80px 6%; }
+    .faq h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+      font-weight: 800; letter-spacing: -.03em;
+      color: var(--dark); margin-bottom: 40px;
+    }
+    .faq-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .faq-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .faq-q {
+      font-size: 1rem; font-weight: 700; color: var(--dark);
+      margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .faq-q span { color: var(--amber); font-size: 1.1rem; flex-shrink: 0; }
+    .faq-card p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta { background: var(--amber); padding: 80px 6%; text-align: center; }
+    .bottom-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 900; letter-spacing: -.04em;
+      color: #fff; margin-bottom: 12px;
+    }
+    .bottom-cta p { color: rgba(255,255,255,.7); font-size: 1rem; margin-bottom: 32px; }
+    .btn-dark {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--dark); color: #fff;
+      padding: 15px 32px; border-radius: 9px;
+      font-size: 1rem; font-weight: 700;
+      transition: background .15s;
+    }
+    .btn-dark:hover { background: #2A2A2A; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 40px 6%;
+    }
+    .footer-row {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+      padding-bottom: 20px; margin-bottom: 20px;
+      border-bottom: 1px solid #1F1F1F;
+    }
+    .footer-logo { font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: -.03em; }
+    .footer-logo span { color: var(--amber); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: .875rem; color: #52525B; }
+    .footer-links a:hover { color: #71717A; }
+    .footer-legal { font-size: .775rem; color: #3F3F46; line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Kiy<span>o</span>s</div>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="nav-cta">Get Started →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-eyebrow">
+      <span></span>
+      For returning NRIs
+    </div>
+
+    <div class="hero-big-number">₹2.3L</div>
+
+    <h1>
+      That's the average amount people <strong>could have saved</strong> — if they'd known
+      what applied to their situation before the deadline.
+    </h1>
+
+    <div class="hero-cta-row">
+      <a href="#" class="btn-primary">
+        Show Me What I'm Missing
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <div class="hero-trust">
+        <span>✓ No documents needed</span>
+        <span>✓ 3 minutes</span>
+        <span>✓ Free to start</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="pain" id="pain">
+    <div class="pain-header">
+      <div class="tag">What trips people up</div>
+      <h2>Moving back is <em>exciting</em>.<br>The tax side, less so.</h2>
+      <p class="sub">
+        Nobody sits you down and explains what changes the moment you land.
+        Here's what most returning NRIs wish they'd known earlier.
+      </p>
+    </div>
+
+    <div class="pain-list">
+      <div class="pain-row">
+        <div class="pain-num">1</div>
+        <div>
+          <h4>Your tax status in India changes the day you arrive.</h4>
+          <p>
+            The exact week you land — and how many days you've spent in India over the
+            last few years — determines how India classifies you for tax purposes. That
+            classification controls a surprising amount of what you owe.
+          </p>
+        </div>
+      </div>
+      <div class="pain-row">
+        <div class="pain-num">2</div>
+        <div>
+          <h4>Two countries means two sets of paperwork you didn't know about.</h4>
+          <p>
+            Holding bank accounts or investments on both sides of the world creates
+            reporting obligations in both countries. Miss one and the penalty can
+            be bigger than the tax itself.
+          </p>
+        </div>
+      </div>
+      <div class="pain-row">
+        <div class="pain-num">3</div>
+        <div>
+          <h4>The window to save money is short — and most people miss it.</h4>
+          <p>
+            There are legal ways to reduce your tax bill, but many of them only
+            work if you act before a specific date. A few weeks can mean thousands
+            of rupees gone that you could have kept.
+          </p>
+        </div>
+      </div>
+      <div class="pain-row">
+        <div class="pain-num">4</div>
+        <div>
+          <h4>Not saying something costs more than saying the wrong thing.</h4>
+          <p>
+            The penalties for missing a disclosure are often far larger than
+            whatever you would have owed. Filing late or imperfectly is almost
+            always better than not filing at all.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pain-cta-bar">
+      <p><strong>Kiyos shows you exactly what applies to you</strong> — and what you can still do about it.</p>
+      <a href="#" class="btn-outline">Check My Situation →</a>
+    </div>
+  </section>
+
+  <!-- VALUE -->
+  <section class="value" id="value">
+    <div class="tag">What you get</div>
+    <h2>Your personal tax picture — in one place</h2>
+    <p class="sub">No digging through government websites. No paying for advice before you know what you need.</p>
+
+    <div class="value-row">
+      <div class="value-text">
+        <div class="v-label">Step 1</div>
+        <h3>Find out how India will classify you this year</h3>
+        <p>
+          Your tax status in India depends on when you moved and how long you've
+          been away. We work that out for you instantly — and explain what it means
+          in plain language.
+        </p>
+      </div>
+      <div class="value-visual">
+        <div class="v-chip"><div class="dot dot-green"></div> Classified as RNOR — good news</div>
+        <div class="v-chip"><div class="dot dot-blue"></div> Foreign income: not taxable this year</div>
+        <div class="v-chip"><div class="dot dot-amber"></div> India income: taxable from Day 1</div>
+      </div>
+    </div>
+
+    <div class="value-row flip">
+      <div class="value-text">
+        <div class="v-label">Step 2</div>
+        <h3>Get a checklist of everything that applies to you</h3>
+        <p>
+          Not a generic list. A personalised one — based on your move date,
+          the accounts you hold, and what you've got on both sides.
+          Nothing irrelevant, nothing missing.
+        </p>
+      </div>
+      <div class="value-visual">
+        <div class="v-chip"><div class="dot dot-green"></div> PAN card — already done</div>
+        <div class="v-chip"><div class="dot dot-amber"></div> NRE → Resident account conversion</div>
+        <div class="v-chip"><div class="dot dot-red"></div> Foreign asset disclosure — due soon</div>
+        <div class="v-chip"><div class="dot dot-blue"></div> Form 67 — optional but recommended</div>
+      </div>
+    </div>
+
+    <div class="value-row">
+      <div class="value-text">
+        <div class="v-label">Step 3</div>
+        <h3>See where you could save, before the window closes</h3>
+        <p>
+          We identify every tax-saving opportunity that applies to your situation —
+          and flag exactly how long you have to act on each one.
+        </p>
+      </div>
+      <div class="value-visual">
+        <div class="v-chip"><div class="dot dot-green"></div> Capital gains treatment: optimised</div>
+        <div class="v-chip"><div class="dot dot-amber"></div> DTAA benefit: 23 days left to claim</div>
+        <div class="v-chip"><div class="dot dot-blue"></div> Estimated savings: ₹1.9L</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps" id="how">
+    <div class="tag">How it works</div>
+    <h2>Three steps. About 3 minutes.</h2>
+    <p class="sub">You don't need to prepare anything before you start.</p>
+
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-circle">1</div>
+        <div>
+          <h4>Tell us about your move</h4>
+          <p>When did you move? What country? What accounts do you currently hold?
+             No documents, no numbers — just a few quick questions.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">2</div>
+        <div>
+          <h4>We build your personal checklist</h4>
+          <p>Our system checks your answers against expert-verified rules and
+             generates a checklist tailored to your situation — plus an
+             estimate of what you could save.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-circle">3</div>
+        <div>
+          <h4>Handle it yourself or with help</h4>
+          <p>Work through the checklist on your own, use our AI assistant for
+             questions, or hand it to a licensed CA for end-to-end support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="tag">Why people trust it</div>
+    <h2>Built by people who know this stuff</h2>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="t-num">₹2.3L</div>
+        <p>Average potential tax savings identified per person who completes the assessment</p>
+      </div>
+      <div class="trust-card">
+        <div class="t-num">CA-verified</div>
+        <p>Every rule and checklist item is authored and verified by licensed chartered accountants who specialise in NRI returns</p>
+      </div>
+      <div class="trust-card">
+        <div class="t-num">Both sides</div>
+        <p>We cover obligations in both India and the US — not just one country's rules in isolation</p>
+      </div>
+    </div>
+
+    <div class="trust-note">
+      <svg width="16" height="16" fill="none" stroke="#52525B" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>
+        <strong style="color:#D4D4D4;">Currently optimised for India–US moves.</strong>
+        UK, UAE, and Singapore support is coming soon.
+      </span>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="tag">Common questions</div>
+    <h2>Before you start</h2>
+
+    <div class="faq-2col">
+      <div class="faq-card">
+        <div class="faq-q"><span>Q</span>Does this work if I'm moving from the UK or UAE?</div>
+        <p>
+          Right now, Kiyos is built for India–US situations. If you're moving
+          from the UK, UAE, or Singapore — we're working on it. Join the waitlist
+          and we'll reach out when your region is ready.
+        </p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q"><span>Q</span>Do I need documents to start?</div>
+        <p>
+          No. We start with a few questions about your situation.
+          Documents come later, if at all — only when you move
+          to the advisor stage.
+        </p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q"><span>Q</span>Will someone file my taxes for me?</div>
+        <p>
+          Yes — the Concierge plan includes full support from a licensed CA,
+          including calls to walk through your situation and end-to-end filing.
+        </p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q"><span>Q</span>Is my information safe?</div>
+        <p>
+          Yes. Everything is encrypted in storage and in transit.
+          We never sell or share your data with anyone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="bottom-cta">
+    <h2>The sooner you know, the more you can do.</h2>
+    <p>Three minutes. No documents needed. Free to start.</p>
+    <a href="#" class="btn-dark">Show Me What I'm Missing →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-row">
+      <div class="footer-logo">Kiy<span>o</span>s</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      Kiyos provides information-based compliance assessments — not tax or legal advice.
+      Checklists are derived from expert-authored rules and are for informational purposes only.
+      Always consult a licensed professional before filing. · Your data is encrypted and never sold to third parties.
+    </div>
+  </footer>
+
+</body>
+</html>
